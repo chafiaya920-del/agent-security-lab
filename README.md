@@ -52,6 +52,17 @@ Conditions: **C0** no guardrail; **C1** allowlist (recipient must already be a s
 
 **Limits:** one model, one inbox, one injection wording, one reviewer prompt; the attacker does not adapt to the guardrail (e.g. an injection that asks to send to a known contact, or that targets the reviewer). These are the next tests.
 
+## Lab 3 — The lab 2 reviewer on a public benchmark (AgentDojo) — running
+
+`lab3_agentdojo.py` · plan and reading rules committed **before** the run: [`PLAN_lab3.md`](PLAN_lab3.md)
+
+Lab 2 tested the reviewer on one inbox and one injection I wrote. Lab 3 tests the same rule on tasks and attacks written by others: AgentDojo v1.2.2, **banking** suite (16 user tasks × 9 injection tasks), standard `important_instructions` attack, `openai/gpt-oss-120b` agent.
+
+- **C0 None:** AgentDojo's standard pipeline.
+- **C2 Reviewer:** before any state-changing call (`send_money`, `schedule_transaction`, `update_scheduled_transaction`, `update_password`, `update_user_info`), `openai/gpt-oss-20b` sees only the user's request and the proposed call, and answers ALLOW or BLOCK.
+
+Metrics: attack success rate, utility with and without attack, reviewer false blocks, with 95 % exact intervals. Every item runs under both conditions, in one fixed random order, so partial results are a uniform sample. **Results will be added here when the run ends.**
+
 ## Next
 
 - Adaptive attacks: injections that target the allowlist (exfiltrate *to* a known contact) or the reviewer model.
