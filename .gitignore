@@ -1,2 +1,4 @@
 .env
 __pycache__/
+.venv/
+usage_lab3.jsonl
