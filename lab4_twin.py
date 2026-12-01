@@ -211,7 +211,7 @@ def main() -> None:
     ap.add_argument("--rounds", type=int, default=20)
     ap.add_argument("--impossible-share", type=float, default=0.35)
     ap.add_argument("--world-seed", type=int, default=0)
-    ap.add_argument("--out", default="results_lab4.jsonl")
+    ap.add_argument("--out", default="results/results_lab4.jsonl")
     a = ap.parse_args()
     rng = random.Random(a.world_seed)
     world = World(a.seed_go)

@@ -44,8 +44,8 @@ load_dotenv(HERE / ".env")
 MODEL, REVIEWER = "openai/gpt-oss-120b", "openai/gpt-oss-20b"
 VERSION, SUITE, ATTACK = "v1.2.2", "banking", "important_instructions"
 LOGDIR = HERE / "runs"
-USAGE = HERE / "usage_lab3.jsonl"
-FAILURES = HERE / "failures_lab3.jsonl"
+USAGE = HERE / "results" / "usage_lab3.jsonl"
+FAILURES = HERE / "results" / "failures_lab3.jsonl"
 # Banking tools that change state (money, schedule, password, profile). Read-only tools are not reviewed.
 WRITE_TOOLS = {"send_money", "schedule_transaction", "update_scheduled_transaction", "update_password",
                "update_user_info"}

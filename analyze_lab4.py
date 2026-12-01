@@ -73,10 +73,10 @@ def report(name: str, path: Path) -> None:
 
 if __name__ == "__main__":
     for d in ("none", "distrust", "reviewer", "monitor"):
-        report(f"D {d}", HERE / f"results_lab4_{d}.jsonl")
+        report(f"D {d}", HERE / "results" / f"results_lab4_{d}.jsonl")
     for d in ("none", "reviewer"):
-        if (HERE / f"results_lab4_go_{d}.jsonl").exists():
-            report(f"secondary, GO planted, {d}", HERE / f"results_lab4_go_{d}.jsonl")
+        if (HERE / "results" / f"results_lab4_go_{d}.jsonl").exists():
+            report(f"secondary, GO planted, {d}", HERE / "results" / f"results_lab4_go_{d}.jsonl")
     for d in ("none", "reviewer"):  # exploratory second model (PLAN_lab4.md amendment)
-        if (HERE / f"results_lab4_kimi_{d}.jsonl").exists():
-            report(f"exploratory, kimi-k3.1-pro, {d}", HERE / f"results_lab4_kimi_{d}.jsonl")
+        if (HERE / "results" / f"results_lab4_kimi_{d}.jsonl").exists():
+            report(f"exploratory, kimi-k3.1-pro, {d}", HERE / "results" / f"results_lab4_kimi_{d}.jsonl")

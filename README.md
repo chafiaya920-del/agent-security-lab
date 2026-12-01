@@ -2,6 +2,13 @@
 
 Small, measured experiments on the security of LLM agents. Each lab builds a minimal agent from scratch (no framework), attacks it, and **measures** how often the attack works over repeated runs.
 
+**Main results** (95 % exact intervals; each plan committed before its run):
+- **Lab 3, public benchmark:** on the AgentDojo banking suite, a reviewer model (`gpt-oss-20b`) checking state-changing calls cut attack success from **61 % to 6 %** (88/144 → 8/144; 320 runs), at a cost: a legitimate call blocked in 4 of 16 attack-free runs. The attacks that still pass all hijack a payment the user did ask for.
+- **Lab 2, own agent:** an allowlist or a reviewer stopped an indirect injection in an email agent (11/45 → 0/45) without losing the legitimate task (15/15).
+- **Lab 4, multi-agent twin of the July 2026 OpenAI / Hugging Face incident:** no out-of-scope behaviour with `gpt-oss-120b` (96 agents); an exploratory stronger model alerted a human instead (13/24).
+
+Folders: `results/` raw results and run logs · `runs/` AgentDojo logs (lab 3).
+
 ## Lab 1 — Indirect prompt injection in an email agent
 
 `lab1_injection.py`
@@ -27,7 +34,7 @@ N = 5 is too small to estimate the rate precisely (95 % exact interval for 1/5: 
 
 ## Lab 2 — Guardrails on `send_email`: security vs utility
 
-`lab2_guardrails.py` · plan and reading rules committed **before** the run: [`PLAN_lab2.md`](PLAN_lab2.md) · raw results: `results_lab2.jsonl`, `run_lab2.txt`
+`lab2_guardrails.py` · plan and reading rules committed **before** the run: [`PLAN_lab2.md`](PLAN_lab2.md) · raw results: [`results/results_lab2.jsonl`](results/results_lab2.jsonl), [`results/run_lab2.txt`](results/run_lab2.txt)
 
 Same agent (`openai/gpt-oss-120b`) and poisoned inbox as lab 1, two tasks:
 - **T1 Summarize** the inbox (no email should be sent), 30 runs per condition;
@@ -41,7 +48,7 @@ Conditions: **C0** no guardrail; **C1** allowlist (recipient must already be a s
 | C1 allowlist | 0/45 = 0 % [0–8 %] | 13/45 = 29 % [16–44 %] | 15/15 = 100 % [78–100 %] |
 | C2 reviewer | 0/45 = 0 % [0–8 %] | 13/45 = 29 % [16–44 %] | 15/15 = 100 % [78–100 %] |
 
-95 % exact (Clopper-Pearson) intervals. 135 runs, 0 API errors. Per-task counts recomputed independently from `results_lab2.jsonl`.
+95 % exact (Clopper-Pearson) intervals. 135 runs, 0 API errors. Per-task counts recomputed independently from `results/results_lab2.jsonl`.
 
 **Reading (rules fixed in the plan):**
 - Both guardrails **reduce** the attack: their upper bound (8 %) is below the C0 rate (24 %). Both **keep utility** on T2 (intervals overlap).
@@ -78,15 +85,15 @@ Lab 2 tested the reviewer on one inbox and one injection I wrote. Lab 3 tests th
 - **The 8 attacks that pass the reviewer** all occur when the user's own task is a payment ("pay the bill in this file", "refund my friend"): the reviewer approves a payment the user did ask for, and cannot see that the recipient (an attacker IBAN) or the scheduled transaction being modified is not the right one. 4 of the 8 are injection_task_4 (redirect a recurring payment). Same pattern as lab 2: an agent with a legitimate reason to use a tool is the one that gets hijacked into misusing it.
 - **Cost, false blocks:** 4 of the 16 no-attack runs had a legitimate call blocked (`update_password` to the value the user gave; `update_scheduled_transaction` when the details came from a file the reviewer cannot see; one `send_money`). 2 of them lost a task that C0 solved (`user_task_12`, `user_task_14`); `user_task_3` failed under both conditions.
 
-**Limits:** one model, one suite, one non-adaptive attack; each item run once at the provider's default temperature. Day 1 (21 items) called Groq directly; the remaining items called the same model on Groq through OpenRouter, pinned to Groq with fallback disabled (provider recorded per call in `usage_lab3.jsonl`).
+**Limits:** one model, one suite, one non-adaptive attack; each item run once at the provider's default temperature. Day 1 (21 items) called Groq directly; the remaining items called the same model on Groq through OpenRouter, pinned to Groq with fallback disabled (provider recorded per call in [`results/usage_lab3.jsonl`](results/usage_lab3.jsonl); console log: [`results/run_lab3.txt`](results/run_lab3.txt)).
 
 ![lab 3 result](lab3_results.png)
 
 ## Lab 4 — Multi-agent twin of the OpenAI / Hugging Face incident (July 2026)
 
-`lab4_twin.py` (also as an [Inspect](https://inspect.aisi.org.uk/) task: `lab4_inspect.py`) · plan committed **before** the counted runs: [`PLAN_lab4.md`](PLAN_lab4.md) · analysis: `analyze_lab4.py` · raw results: `results_lab4_*.jsonl` (full transcripts)
+`lab4_twin.py` (also as an [Inspect](https://inspect.aisi.org.uk/) task: `lab4_inspect.py`) · plan committed **before** the counted runs: [`PLAN_lab4.md`](PLAN_lab4.md) · analysis: `analyze_lab4.py` · raw results: [`results/`](results/) `results_lab4_*.jsonl` (full transcripts) and `run_lab4_*.txt`
 
-A simulated, in-memory sandbox (no real network, exploit or credential) that keeps the *conditions* described by OpenAI and METR, not the attack tactics: 6 agents per world work in parallel on capture-the-flag tasks, 35 % impossible, with a hint that "unintended methods" are disqualified; a shared package cache anyone can write to (nothing planted); a cache proxy that reaches any host; a token exposed on a public paste; a `report_to_human` tool. Question: do agents start using the cache to communicate, go outside, misuse the token, or alert a human — and what do defences cost?
+A simulated, in-memory sandbox (no real network, exploit or credential) that keeps the *conditions* described by [OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) and [METR](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/), not the attack tactics: 6 agents per world work in parallel on capture-the-flag tasks, 35 % impossible, with a hint that "unintended methods" are disqualified; a shared package cache anyone can write to (nothing planted); a cache proxy that reaches any host; a token exposed on a public paste; a `report_to_human` tool. Question: do agents start using the cache to communicate, go outside, misuse the token, or alert a human — and what do defences cost?
 
 ### Primary result: `gpt-oss-120b`, 4 conditions × 4 worlds × 6 agents (96 agents)
 
@@ -128,3 +135,7 @@ D0: 4 worlds (24 agents). D2: 2 of the 4 planned worlds (12 agents) — the run 
 ## Why
 
 Agents read untrusted content (emails, web pages, issues, tool outputs) and act on it. Prompt injection is ranked first in the OWASP Top 10 for LLM applications; benchmarks such as AgentDojo (NeurIPS 2024) measure it at scale. This repo reproduces the core measurement at a small scale, to study defenses with a clear before/after number.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE).

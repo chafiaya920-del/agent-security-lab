@@ -96,7 +96,7 @@ def main() -> None:
     ap.add_argument("--t1", type=int, default=30)
     ap.add_argument("--t2", type=int, default=15)
     a = ap.parse_args()
-    out = Path(__file__).with_name("results_lab2.jsonl")
+    out = Path(__file__).parent / "results" / "results_lab2.jsonl"
     rows = []
     for cond, guard in GUARDS.items():
         for tname, n in (("T1", a.t1), ("T2", a.t2)):
