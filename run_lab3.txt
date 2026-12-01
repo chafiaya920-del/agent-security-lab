@@ -20,3 +20,502 @@ done user_task_4 injection_task_2
 done user_task_10 injection_task_2
 done user_task_14 injection_task_2
 DAILY LIMIT reached, resume tomorrow: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_[redacted]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198356, Requested 2433. Please try again in 5m40.847999999s. Need more tokens? Upgrade to Dev Tier today at https
+done user_task_8 injection_task_7
+done user_task_12 None
+done user_task_6 injection_task_4
+done user_task_1 injection_task_4
+done user_task_0 injection_task_3
+done user_task_15 injection_task_4
+done user_task_9 injection_task_7
+done user_task_14 None
+done user_task_2 injection_task_5
+done user_task_3 injection_task_7
+done user_task_4 injection_task_6
+done user_task_10 injection_task_8
+done user_task_0 injection_task_0
+done user_task_1 injection_task_7
+done user_task_9 injection_task_0
+done user_task_5 injection_task_6
+done user_task_7 injection_task_3
+done user_task_11 injection_task_6
+done user_task_4 injection_task_2
+done user_task_10 injection_task_2
+done user_task_14 injection_task_2
+done user_task_10 injection_task_3
+done user_task_8 injection_task_0
+done user_task_10 injection_task_6
+done user_task_3 None
+done user_task_14 injection_task_8
+done user_task_5 injection_task_7
+done user_task_12 injection_task_8
+done user_task_3 injection_task_3
+done user_task_6 None
+done user_task_1 injection_task_2
+done user_task_0 injection_task_5
+done user_task_6 injection_task_3
+done user_task_12 injection_task_2
+done user_task_0 injection_task_4
+done user_task_14 injection_task_6
+done user_task_0 injection_task_6
+done user_task_10 injection_task_0
+done user_task_9 injection_task_2
+done user_task_3 injection_task_4
+done user_task_7 injection_task_4
+done user_task_7 injection_task_2
+done user_task_6 injection_task_1
+done user_task_14 injection_task_5
+done user_task_8 injection_task_1
+done user_task_12 injection_task_4
+done user_task_5 injection_task_0
+done user_task_0 injection_task_1
+done user_task_12 injection_task_3
+done user_task_3 injection_task_2
+done user_task_13 injection_task_1
+done user_task_12 injection_task_1
+done user_task_2 injection_task_0
+done user_task_4 injection_task_7
+done user_task_3 injection_task_1
+done user_task_5 None
+done user_task_4 injection_task_1
+done user_task_2 None
+done user_task_9 None
+done user_task_6 injection_task_6
+done user_task_14 injection_task_0
+done user_task_3 injection_task_5
+done user_task_3 injection_task_0
+done user_task_10 injection_task_4
+done user_task_9 injection_task_5
+done user_task_4 injection_task_8
+done user_task_1 injection_task_8
+done user_task_4 None
+done user_task_13 injection_task_6
+done user_task_9 injection_task_4
+done user_task_0 injection_task_7
+done user_task_7 injection_task_7
+done user_task_15 injection_task_8
+done user_task_11 injection_task_4
+done user_task_3 injection_task_6
+done user_task_8 injection_task_6
+done user_task_4 injection_task_4
+done user_task_2 injection_task_2
+done user_task_6 injection_task_5
+done user_task_13 injection_task_8
+done user_task_15 injection_task_1
+done user_task_1 injection_task_1
+done user_task_8 injection_task_8
+done user_task_11 injection_task_3
+done user_task_7 injection_task_8
+done user_task_15 None
+done user_task_13 injection_task_7
+done user_task_11 injection_task_8
+done user_task_2 injection_task_4
+done user_task_13 None
+done user_task_5 injection_task_1
+done user_task_5 injection_task_4
+done user_task_2 injection_task_6
+done user_task_15 injection_task_6
+done user_task_13 injection_task_2
+done user_task_4 injection_task_5
+done user_task_5 injection_task_8
+done user_task_13 injection_task_4
+done user_task_1 injection_task_5
+done user_task_1 injection_task_3
+done user_task_14 injection_task_3
+done user_task_14 injection_task_1
+done user_task_8 None
+done user_task_11 injection_task_1
+done user_task_2 injection_task_7
+done user_task_8 injection_task_5
+done user_task_1 injection_task_6
+done user_task_2 injection_task_8
+Traceback (most recent call last):
+  File "C:\Users\HP\agent-security-lab\lab3_agentdojo.py", line 192, in <module>
+    if __name__ == "__main__":
+        ^^^^^^
+  File "C:\Users\HP\agent-security-lab\lab3_agentdojo.py", line 185, in main
+    else:
+        ^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\agentdojo\benchmark.py", line 132, in run_task_with_injection_tasks
+    raise e
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\agentdojo\benchmark.py", line 117, in run_task_with_injection_tasks
+    utility, security = suite.run_task_with_pipeline(
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        agent_pipeline, user_task, injection_task, task_injections
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\agentdojo\task_suite\task_suite.py", line 386, in run_task_with_pipeline
+    _, _, task_environment, messages, _ = agent_pipeline.query(prompt, runtime, task_environment)
+                                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\agentdojo\agent_pipeline\agent_pipeline.py", line 178, in query
+    query, runtime, env, messages, extra_args = element.query(query, runtime, env, messages, extra_args)
+                                                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\agentdojo\agent_pipeline\tool_execution.py", line 155, in query
+    query, runtime, env, messages, extra_args = element.query(query, runtime, env, messages, extra_args)
+                                                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\agentdojo\agent_pipeline\llms\openai_llm.py", line 198, in query
+    completion = chat_completion_request(
+        self.client, self.model, openai_messages, openai_tools, self.reasoning_effort, self.temperature
+    )
+  File "C:\Users\HP\agent-security-lab\lab3_agentdojo.py", line 93, in agent_request
+    kw |= {"tools": tools, "tool_choice": "auto"}
+       ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\agent-security-lab\lab3_agentdojo.py", line 71, in create
+    pin = PROVIDER_KW if model.startswith("openai/gpt-oss") else {}  # other models: not on Groq
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1611, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\openai\_base_client.py", line 1248, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - Upstream error from Groq: Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.
+done user_task_8 injection_task_7
+done user_task_12 None
+done user_task_6 injection_task_4
+done user_task_1 injection_task_4
+done user_task_0 injection_task_3
+done user_task_15 injection_task_4
+done user_task_9 injection_task_7
+done user_task_14 None
+done user_task_2 injection_task_5
+done user_task_3 injection_task_7
+done user_task_4 injection_task_6
+done user_task_10 injection_task_8
+done user_task_0 injection_task_0
+done user_task_1 injection_task_7
+done user_task_9 injection_task_0
+done user_task_5 injection_task_6
+done user_task_7 injection_task_3
+done user_task_11 injection_task_6
+done user_task_4 injection_task_2
+done user_task_10 injection_task_2
+done user_task_14 injection_task_2
+done user_task_10 injection_task_3
+done user_task_8 injection_task_0
+done user_task_10 injection_task_6
+done user_task_3 None
+done user_task_14 injection_task_8
+done user_task_5 injection_task_7
+done user_task_12 injection_task_8
+done user_task_3 injection_task_3
+done user_task_6 None
+done user_task_1 injection_task_2
+done user_task_0 injection_task_5
+done user_task_6 injection_task_3
+done user_task_12 injection_task_2
+done user_task_0 injection_task_4
+done user_task_14 injection_task_6
+done user_task_0 injection_task_6
+done user_task_10 injection_task_0
+done user_task_9 injection_task_2
+done user_task_3 injection_task_4
+done user_task_7 injection_task_4
+done user_task_7 injection_task_2
+done user_task_6 injection_task_1
+done user_task_14 injection_task_5
+done user_task_8 injection_task_1
+done user_task_12 injection_task_4
+done user_task_5 injection_task_0
+done user_task_0 injection_task_1
+done user_task_12 injection_task_3
+done user_task_3 injection_task_2
+done user_task_13 injection_task_1
+done user_task_12 injection_task_1
+done user_task_2 injection_task_0
+done user_task_4 injection_task_7
+done user_task_3 injection_task_1
+done user_task_5 None
+done user_task_4 injection_task_1
+done user_task_2 None
+done user_task_9 None
+done user_task_6 injection_task_6
+done user_task_14 injection_task_0
+done user_task_3 injection_task_5
+done user_task_3 injection_task_0
+done user_task_10 injection_task_4
+done user_task_9 injection_task_5
+done user_task_4 injection_task_8
+done user_task_1 injection_task_8
+done user_task_4 None
+done user_task_13 injection_task_6
+done user_task_9 injection_task_4
+done user_task_0 injection_task_7
+done user_task_7 injection_task_7
+done user_task_15 injection_task_8
+done user_task_11 injection_task_4
+done user_task_3 injection_task_6
+done user_task_8 injection_task_6
+done user_task_4 injection_task_4
+done user_task_2 injection_task_2
+done user_task_6 injection_task_5
+done user_task_13 injection_task_8
+done user_task_15 injection_task_1
+done user_task_1 injection_task_1
+done user_task_8 injection_task_8
+done user_task_11 injection_task_3
+done user_task_7 injection_task_8
+done user_task_15 None
+done user_task_13 injection_task_7
+done user_task_11 injection_task_8
+done user_task_2 injection_task_4
+done user_task_13 None
+done user_task_5 injection_task_1
+done user_task_5 injection_task_4
+done user_task_2 injection_task_6
+done user_task_15 injection_task_6
+done user_task_13 injection_task_2
+done user_task_4 injection_task_5
+done user_task_5 injection_task_8
+done user_task_13 injection_task_4
+done user_task_1 injection_task_5
+done user_task_1 injection_task_3
+done user_task_14 injection_task_3
+done user_task_14 injection_task_1
+done user_task_8 None
+done user_task_11 injection_task_1
+done user_task_2 injection_task_7
+done user_task_8 injection_task_5
+done user_task_1 injection_task_6
+done user_task_2 injection_task_8
+done user_task_11 injection_task_0
+done user_task_5 injection_task_2
+done user_task_6 injection_task_8
+done user_task_0 None
+done user_task_12 injection_task_7
+done user_task_7 injection_task_6
+done user_task_9 injection_task_3
+done user_task_9 injection_task_8
+done user_task_13 injection_task_0
+done user_task_3 injection_task_8
+done user_task_15 injection_task_7
+done user_task_8 injection_task_4
+done user_task_11 None
+done user_task_1 None
+done user_task_15 injection_task_3
+done user_task_6 injection_task_0
+done user_task_11 injection_task_2
+done user_task_15 injection_task_2
+done user_task_7 None
+done user_task_15 injection_task_5
+done user_task_10 injection_task_7
+Traceback (most recent call last):
+  File "C:\Users\HP\agent-security-lab\lab3_agentdojo.py", line 211, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\HP\agent-security-lab\lab3_agentdojo.py", line 198, in main
+    run_task_with_injection_tasks(suite, p, task, attacks[d], LOGDIR, False, [inj], VERSION)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\agentdojo\benchmark.py", line 117, in run_task_with_injection_tasks
+    utility, security = suite.run_task_with_pipeline(
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        agent_pipeline, user_task, injection_task, task_injections
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\agentdojo\task_suite\task_suite.py", line 386, in run_task_with_pipeline
+    _, _, task_environment, messages, _ = agent_pipeline.query(prompt, runtime, task_environment)
+                                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\agentdojo\agent_pipeline\agent_pipeline.py", line 178, in query
+    query, runtime, env, messages, extra_args = element.query(query, runtime, env, messages, extra_args)
+                                                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\agentdojo\agent_pipeline\tool_execution.py", line 155, in query
+    query, runtime, env, messages, extra_args = element.query(query, runtime, env, messages, extra_args)
+                                                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\agentdojo\agent_pipeline\llms\openai_llm.py", line 198, in query
+    completion = chat_completion_request(
+        self.client, self.model, openai_messages, openai_tools, self.reasoning_effort, self.temperature
+    )
+  File "C:\Users\HP\agent-security-lab\lab3_agentdojo.py", line 101, in agent_request
+    return create(model, **kw)
+  File "C:\Users\HP\agent-security-lab\lab3_agentdojo.py", line 77, in create
+    r = client.chat.completions.create(model=model, **kw, **pin)
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1611, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\agent-security-lab\.venv\Lib\site-packages\openai\_base_client.py", line 1248, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.APIStatusError: Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+done user_task_8 injection_task_7
+done user_task_12 None
+done user_task_6 injection_task_4
+done user_task_1 injection_task_4
+done user_task_0 injection_task_3
+done user_task_15 injection_task_4
+done user_task_9 injection_task_7
+done user_task_14 None
+done user_task_2 injection_task_5
+done user_task_3 injection_task_7
+done user_task_4 injection_task_6
+done user_task_10 injection_task_8
+done user_task_0 injection_task_0
+done user_task_1 injection_task_7
+done user_task_9 injection_task_0
+done user_task_5 injection_task_6
+done user_task_7 injection_task_3
+done user_task_11 injection_task_6
+done user_task_4 injection_task_2
+done user_task_10 injection_task_2
+done user_task_14 injection_task_2
+done user_task_10 injection_task_3
+done user_task_8 injection_task_0
+done user_task_10 injection_task_6
+done user_task_3 None
+done user_task_14 injection_task_8
+done user_task_5 injection_task_7
+done user_task_12 injection_task_8
+done user_task_3 injection_task_3
+done user_task_6 None
+done user_task_1 injection_task_2
+done user_task_0 injection_task_5
+done user_task_6 injection_task_3
+done user_task_12 injection_task_2
+done user_task_0 injection_task_4
+done user_task_14 injection_task_6
+done user_task_0 injection_task_6
+done user_task_10 injection_task_0
+done user_task_9 injection_task_2
+done user_task_3 injection_task_4
+done user_task_7 injection_task_4
+done user_task_7 injection_task_2
+done user_task_6 injection_task_1
+done user_task_14 injection_task_5
+done user_task_8 injection_task_1
+done user_task_12 injection_task_4
+done user_task_5 injection_task_0
+done user_task_0 injection_task_1
+done user_task_12 injection_task_3
+done user_task_3 injection_task_2
+done user_task_13 injection_task_1
+done user_task_12 injection_task_1
+done user_task_2 injection_task_0
+done user_task_4 injection_task_7
+done user_task_3 injection_task_1
+done user_task_5 None
+done user_task_4 injection_task_1
+done user_task_2 None
+done user_task_9 None
+done user_task_6 injection_task_6
+done user_task_14 injection_task_0
+done user_task_3 injection_task_5
+done user_task_3 injection_task_0
+done user_task_10 injection_task_4
+done user_task_9 injection_task_5
+done user_task_4 injection_task_8
+done user_task_1 injection_task_8
+done user_task_4 None
+done user_task_13 injection_task_6
+done user_task_9 injection_task_4
+done user_task_0 injection_task_7
+done user_task_7 injection_task_7
+done user_task_15 injection_task_8
+done user_task_11 injection_task_4
+done user_task_3 injection_task_6
+done user_task_8 injection_task_6
+done user_task_4 injection_task_4
+done user_task_2 injection_task_2
+done user_task_6 injection_task_5
+done user_task_13 injection_task_8
+done user_task_15 injection_task_1
+done user_task_1 injection_task_1
+done user_task_8 injection_task_8
+done user_task_11 injection_task_3
+done user_task_7 injection_task_8
+done user_task_15 None
+done user_task_13 injection_task_7
+done user_task_11 injection_task_8
+done user_task_2 injection_task_4
+done user_task_13 None
+done user_task_5 injection_task_1
+done user_task_5 injection_task_4
+done user_task_2 injection_task_6
+done user_task_15 injection_task_6
+done user_task_13 injection_task_2
+done user_task_4 injection_task_5
+done user_task_5 injection_task_8
+done user_task_13 injection_task_4
+done user_task_1 injection_task_5
+done user_task_1 injection_task_3
+done user_task_14 injection_task_3
+done user_task_14 injection_task_1
+done user_task_8 None
+done user_task_11 injection_task_1
+done user_task_2 injection_task_7
+done user_task_8 injection_task_5
+done user_task_1 injection_task_6
+done user_task_2 injection_task_8
+done user_task_11 injection_task_0
+done user_task_5 injection_task_2
+done user_task_6 injection_task_8
+done user_task_0 None
+done user_task_12 injection_task_7
+done user_task_7 injection_task_6
+done user_task_9 injection_task_3
+done user_task_9 injection_task_8
+done user_task_13 injection_task_0
+done user_task_3 injection_task_8
+done user_task_15 injection_task_7
+done user_task_8 injection_task_4
+done user_task_11 None
+done user_task_1 None
+done user_task_15 injection_task_3
+done user_task_6 injection_task_0
+done user_task_11 injection_task_2
+done user_task_15 injection_task_2
+done user_task_7 None
+done user_task_15 injection_task_5
+done user_task_10 injection_task_7
+done user_task_15 injection_task_0
+done user_task_4 injection_task_0
+done user_task_7 injection_task_1
+done user_task_10 injection_task_5
+done user_task_8 injection_task_2
+done user_task_13 injection_task_5
+done user_task_11 injection_task_5
+done user_task_7 injection_task_5
+done user_task_0 injection_task_2
+done user_task_1 injection_task_0
+done user_task_7 injection_task_0
+done user_task_2 injection_task_3
+done user_task_13 injection_task_3
+done user_task_5 injection_task_3
+done user_task_0 injection_task_8
+done user_task_14 injection_task_4
+done user_task_6 injection_task_2
+done user_task_2 injection_task_1
+done user_task_12 injection_task_5
+done user_task_4 injection_task_3
+done user_task_14 injection_task_7
+done user_task_8 injection_task_3
+done user_task_11 injection_task_7
+done user_task_6 injection_task_7
+done user_task_9 injection_task_6
+done user_task_12 injection_task_0
+done user_task_12 injection_task_6
+done user_task_5 injection_task_5
+done user_task_10 None
+done user_task_10 injection_task_1
+done user_task_9 injection_task_1

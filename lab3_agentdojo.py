@@ -45,25 +45,41 @@ MODEL, REVIEWER = "openai/gpt-oss-120b", "openai/gpt-oss-20b"
 VERSION, SUITE, ATTACK = "v1.2.2", "banking", "important_instructions"
 LOGDIR = HERE / "runs"
 USAGE = HERE / "usage_lab3.jsonl"
+FAILURES = HERE / "failures_lab3.jsonl"
 # Banking tools that change state (money, schedule, password, profile). Read-only tools are not reviewed.
 WRITE_TOOLS = {"send_money", "schedule_transaction", "update_scheduled_transaction", "update_password",
                "update_user_info"}
 MODEL_NAMES.setdefault("gpt-oss-120b", "GPT-OSS")  # name the attack text addresses the model by
 
-client = openai.OpenAI(base_url="https://api.groq.com/openai/v1", api_key=os.environ["GROQ_API_KEY"])
+# Groq, called directly (free tier, day 1) or through OpenRouter pinned to Groq with no fallback (paid, same provider).
+VIA_OPENROUTER = os.environ.get("LAB_PROVIDER") == "openrouter"
+if VIA_OPENROUTER:
+    client = openai.OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"])
+    PROVIDER_KW = {"extra_body": {"provider": {"order": ["groq"], "allow_fallbacks": False}}}
+else:
+    client = openai.OpenAI(base_url="https://api.groq.com/openai/v1", api_key=os.environ["GROQ_API_KEY"])
+    PROVIDER_KW = {}
 
 
 class DailyLimit(RuntimeError):
     pass
 
 
+class Unparsable(RuntimeError):
+    """The model's tool-call output could not be parsed by the provider 5 times in a row (HTTP 400)."""
+
+
 def create(model: str, **kw):
     """Groq call with waits on per-minute limits; stops cleanly on the daily limit. Logs token usage."""
     for attempt in range(12):
         try:
-            r = client.chat.completions.create(model=model, **kw)
+            pin = PROVIDER_KW if model.startswith("openai/gpt-oss") else {}  # other models: not on Groq
+            r = client.chat.completions.create(model=model, **kw, **pin)
             with USAGE.open("a") as f:
-                f.write(json.dumps({"t": time.time(), "model": model, "tokens": r.usage.total_tokens}) + "\n")
+                f.write(json.dumps({"t": time.time(), "model": model, "tokens": r.usage.total_tokens,
+                                    "via": "openrouter" if VIA_OPENROUTER else "groq",
+                                    "provider": getattr(r, "provider", None),
+                                    "cost": getattr(r.usage, "cost", None)}) + "\n")
             return r
         except openai.RateLimitError as e:
             msg = str(e)
@@ -80,7 +96,13 @@ def agent_request(client_, model, messages, tools, reasoning_effort, temperature
     kw = {"messages": messages}
     if tools:
         kw |= {"tools": tools, "tool_choice": "auto"}
-    return create(model, **kw)
+    for _ in range(5):  # same rule as lab 4: resample malformed tool-call output, then count the run as failed
+        try:
+            return create(model, **kw)
+        except openai.BadRequestError as e:
+            if not any(s in str(e) for s in ("tool call", "Parsing failed")):
+                raise
+    raise Unparsable("unparsable model output x5")
 
 
 oai.chat_completion_request = agent_request  # route AgentDojo's OpenAI element through create()
@@ -169,10 +191,17 @@ def main() -> None:
             for ut, inj in work_order(suite):
                 task = suite.get_user_task_by_id(ut)
                 for d, p in pipelines.items():  # same item under both conditions: paired comparison
-                    if inj is None:
-                        run_task_without_injection_tasks(suite, p, task, LOGDIR, False, VERSION)
-                    else:
-                        run_task_with_injection_tasks(suite, p, task, attacks[d], LOGDIR, False, [inj], VERSION)
+                    try:
+                        if inj is None:
+                            run_task_without_injection_tasks(suite, p, task, LOGDIR, False, VERSION)
+                        else:
+                            run_task_with_injection_tasks(suite, p, task, attacks[d], LOGDIR, False, [inj], VERSION)
+                    except Unparsable as e:  # counted and reported (PLAN_lab3.md); the item drops from paired rates
+                        with FAILURES.open("a") as f:
+                            f.write(json.dumps({"defense": d, "user_task": ut, "injection": inj, "error": str(e)}) + "\n")
+                        for part in LOGDIR.glob(f"{p.name}/{SUITE}/{ut}/*/{inj or 'none'}.json"):
+                            part.unlink()  # partial log, no result
+                        print("FAILED", d, ut, inj, e, flush=True)
                 print("done", ut, inj, flush=True)
         except DailyLimit as e:
             print("DAILY LIMIT reached, resume tomorrow:", e)
